@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>لعبة الطلاء الكهربائي</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- الشريط العلوي (الهَد) -->
+  <div class="hud">
+    <div class="left">
+      <button id="btn-reset">🔄 إعادة</button>
+      <button id="btn-power">⚡ تشغيل / إيقاف</button>
+    </div>
+
+    <div class="center">
+      <div class="stat">
+        طلاء العملة:
+        <div class="bar">
+          <div class="bar-fill" id="bar-plating"></div>
+        </div>
+        <span id="txt-plating">0%</span>
+      </div>
+      <div class="stat">
+        الأنود المتبقي: <span id="txt-anode">100%</span>
+      </div>
+      <div class="stat">
+        ملتقطة: <span id="txt-caught">0</span> |
+        مفقودة: <span id="txt-missed">0</span>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="stat">
+        🎚️ الصعوبة:
+        <input type="range" id="difficulty" min="1" max="10" value="3" />
+        <span id="txt-diff">3</span>
+      </div>
+      <div class="hint">التحكم: W A S D أو الأسهم ⬆⬇⬅➡</div>
+    </div>
+  </div>
+
+  <!-- لوحة اللعبة -->
+  <canvas id="game" width="900" height="520"></canvas>
+
+  <!-- نافذة فوز / خسارة -->
+  <div id="overlay" class="overlay hidden">
+    <div class="overlay-box">
+      <h2 id="overlay-title">العنوان</h2>
+      <p id="overlay-text">النص</p>
+      <button id="overlay-btn">🎮 لعب من جديد</button>
+    </div>
+  </div>
+
+  <!-- ربط جافاسكربت (مهم يكون في آخر الـ body) -->
+  <script src="script.js"></script>
+</body>
+</html>
+
